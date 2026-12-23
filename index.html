@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>温湿度計キット|線を5本つなぐだけの電子工作</title>
+<meta name="description" content="線を5本つなぐだけで完成する、温湿度計の電子工作キット。温度・湿度・気圧を0.96インチの画面に表示し、変化をグラフで見られます。プログラム書き込み済み・はんだ付け不要。">
+<meta property="og:title" content="温湿度計キット">
+<meta property="og:description" content="線を5本つなぐだけで完成する、はんだ付け不要の温湿度計キット。">
+<meta property="og:image" content="https://electricwork.github.io/thermo-kit/hero.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+JP:wght@400;700&display=swap">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1220);--ink:light-dark(#16181d,#eef1f8);--sub:light-dark(#4a5060,#b4bccd);--blue:light-dark(#1f4fb8,#7ea2ff);--panel:light-dark(#f2f4f8,#18203a);--line:light-dark(#d5d9e1,#2b3556);--yel:#f6c945}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Noto Sans JP',system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:960px;margin:0 auto;padding:0 max(5vw,16px)}
+h2{font-family:'DotGothic16',monospace;font-weight:400;font-size:30px;line-height:1.2;margin:0 0 18px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:12px;height:12px;background:var(--blue);flex:none}
+section{padding:44px 0;border-top:1px solid var(--line)}
+p{margin:0 0 12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;padding-block:40px}
+.ttl{font-family:'DotGothic16',monospace;font-weight:400;font-size:clamp(38px,6vw,56px);line-height:1;margin:0 0 8px;letter-spacing:2px}
+.tag{font-weight:700;font-size:20px;margin:0 0 16px}
+.tag b{background:linear-gradient(transparent 60%,var(--yel) 60%);color:#16181d;padding:0 2px}
+.hero img{width:100%;height:auto;aspect-ratio:1;border-radius:14px;display:block;background:var(--panel)}
+.cta{display:inline-flex;align-items:center;min-height:52px;padding:12px 22px;border-radius:10px;background:#1f4fb8;color:#fff;font-weight:700;text-decoration:none;margin-top:8px}
+.cta:hover,.cta:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr);gap:20px}}
+</style>
+<header class="wrap hero">
+<div>
+<h1 class="ttl">温湿度計キット</h1>
+<p class="tag"><b>線を5本つなぐだけ</b>で完成する、手のひらサイズの温湿度計</p>
+<p>温度・湿度・気圧を測って、小さな画面に表示します。プログラムは書き込み済み。説明書の図を見ながら線をつなぎ、USBを挿せば動き出します。</p>
+<a class="cta" href="#buy">販売ページを見る</a>
+</div>
+<img src="hero.jpg" alt="完成した温湿度計キット。左の画面に温度21.0℃、湿度60%と表示されている" width="1000" height="1000">
+</header>
+
+<main class="wrap">
+
+<style>
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.shot{border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.shot img{width:100%;height:auto;display:block;background:var(--panel)}
+.shot div{padding:12px 14px}
+.shot p{margin:0}
+.sname{font-family:'DotGothic16',monospace;font-weight:400;font-size:24px;line-height:1.2;margin:0 0 4px}
+.build{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.build img{width:100%;height:auto;border-radius:14px;display:block}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{background:var(--panel);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center}
+.num{font-family:'DotGothic16',monospace;font-size:26px;color:#fff;background:#1f4fb8;width:44px;height:44px;border-radius:8px;display:grid;place-items:center}
+@media(max-width:600px){.shots,.build{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="screens">
+<h2>4つの画面で見られる</h2>
+<div class="shots">
+<article class="shot"><img src="screen_main.jpg" alt="温度と湿度の画面" width="600" height="420" loading="lazy"><div><h3 class="sname">温度と湿度</h3><p>乾燥・ちょうどいい・多湿のめやすも表示。</p></div></article>
+<article class="shot"><img src="screen_temp.jpg" alt="温度のグラフの画面" width="600" height="420" loading="lazy"><div><h3 class="sname">温度のグラフ</h3><p>部屋の温度の移り変わりがわかる。</p></div></article>
+<article class="shot"><img src="screen_humid.jpg" alt="湿度のグラフの画面" width="600" height="420" loading="lazy"><div><h3 class="sname">湿度のグラフ</h3><p>加湿や換気の効き目が目に見える。</p></div></article>
+<article class="shot"><img src="screen_pres.jpg" alt="気圧のグラフの画面" width="600" height="420" loading="lazy"><div><h3 class="sname">気圧のグラフ</h3><p>天気の変わり目の動きを眺められる。</p></div></article>
+</div>
+<p style="margin:16px 0 0">画面は自動で切り替わります。ボタンを押せば、見たい画面で止められます。</p>
+</section>
+
+<section id="build">
+<h2>組み立ては3ステップ</h2>
+<div class="build">
+<img src="parts.jpg" alt="届いたときの状態。画面・ボタン・センサー・RP2040-Zeroと電源用の短い線が付いたブレッドボード" width="1000" height="1000" loading="lazy">
+<ol class="steps">
+<li><span class="num">1</span><span>部品と電源の線は取り付け済みで届きます。</span></li>
+<li><span class="num">2</span><span>説明書の図を見て、5本の線を同じ番号どうしでつなぎます。</span></li>
+<li><span class="num">3</span><span>USBを挿して、温度と湿度が出たら完成です。</span></li>
+</ol>
+</div>
+</section>
+
+<style>
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.feat{background:var(--panel);border-radius:12px;padding:16px 18px}
+.feat h3{margin:0 0 4px;font-size:17px}
+.feat p{margin:0}
+@media(max-width:600px){.feats{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="features">
+<h2>このキットの特長</h2>
+<div class="feats">
+<div class="feat"><h3>はんだ付け不要</h3><p>線を穴に挿すだけなので、はんだごては使いません。</p></div>
+<div class="feat"><h3>最大24時間のグラフ</h3><p>温度・湿度・気圧の変化を記録して表示します(電源を切ると記録は消えます)。</p></div>
+<div class="feat"><h3>改造して学べる</h3><p>プログラムはMicroPython。無料アプリ「Thonny」で、明るさや表示秒数を変えられます。</p></div>
+<div class="feat"><h3>スマホで読める説明書</h3><p>配線図と、困ったときの対処法を日本語でまとめています。</p></div>
+</div>
+<p style="margin-top:16px">セット内容:RP2040-Zero、0.96インチOLED、温湿度・気圧センサー(AHT20+BMP280)、タクトスイッチ、ブレッドボード、つなぐ線×5<br><span style="color:var(--sub)">※USB Type-Cケーブルと電源は別途ご用意ください。<br>※表示は目安です。医療や業務の管理には使わないでください。</span></p>
+</section>
+
+<style>
+.shop{background:var(--panel);border-radius:14px;padding:22px}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:12px 18px;border-radius:10px;background:#1f4fb8;color:#fff;text-decoration:none;font-weight:700}
+.buy:hover,.buy:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.buy span{font-size:13px;font-weight:400;opacity:.9}
+@media(max-width:600px){.links{grid-template-columns:minmax(0,1fr)}.buy span{display:none}}
+.more{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:22px}
+.more a{color:var(--blue);font-weight:700}
+footer{padding:28px 0 44px;text-align:center;font-family:'DotGothic16',monospace;color:var(--sub)}
+</style>
+<section id="buy">
+<h2>販売ページ</h2>
+<div class="shop">
+<p>フリマアプリの出品一覧です。お好きなほうからどうぞ。</p>
+<div class="links">
+<a class="buy" href="https://jp.mercari.com/user/profile/180416151?status=on_sale">メルカリで見る<span>jp.mercari.com</span></a>
+<a class="buy" href="https://paypayfleamarket.yahoo.co.jp/user/p79347932?open=1">Yahoo!フリマで見る<span>paypayfleamarket.yahoo.co.jp</span></a>
+</div>
+</div>
+<div class="more">
+<a href="manual/">説明書を見る</a>
+<a href="https://github.com/electricwork/thermo-kit">ソースコード(GitHub)</a>
+</div>
+</section>
+</main>
+<footer>electricwork</footer>
+</body>
+</html>

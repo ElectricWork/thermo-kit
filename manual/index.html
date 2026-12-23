@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>温湿度計キット 説明書</title>
+<meta name="description" content="線を5本つなぐだけで完成する、温湿度計の電子工作キット(RP2040-Zero・OLED・AHT20・BMP280)の説明書。配線図、使い方、困ったとき、MicroPythonでの改造方法。">
+<meta property="og:title" content="温湿度計キット 説明書">
+<meta property="og:description" content="線を5本つなぐだけで完成する、はんだ付け不要の温湿度計キット。">
+<meta property="og:image" content="https://electricwork.github.io/thermo-kit/hero.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+JP:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1220);--ink:light-dark(#16181d,#eef1f8);--sub:light-dark(#4a5060,#b4bccd);--blue:light-dark(#1f4fb8,#7ea2ff);--panel:light-dark(#f2f4f8,#18203a);--line:light-dark(#d5d9e1,#2b3556);--yel:light-dark(#f6c945,#f6c945)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Noto Sans JP',system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,16px)}
+h2{font-family:'DotGothic16',monospace;font-weight:400;font-size:28px;line-height:1.2;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:12px;height:12px;background:var(--blue);flex:none}
+section{padding:36px 0;border-top:1px solid var(--line)}
+p{margin:0 0 12px}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding:28px 0 24px}
+.ttl{font-family:'DotGothic16',monospace;font-size:clamp(40px,11vw,64px);line-height:1;letter-spacing:2px;margin:0}
+.sub{font-weight:700;font-size:18px;margin:8px 0 18px}
+.hero img{width:100%;height:auto;aspect-ratio:1;border-radius:12px;display:block;background:var(--panel)}
+.lead{margin-top:16px;font-size:17px}
+.lead b{background:linear-gradient(transparent 60%,var(--yel) 60%);color:#16181d;padding:0 2px}
+</style>
+<header class="wrap hero" style="padding-inline:max(5vw,16px)">
+<h1 class="ttl" style="font-size:clamp(36px,10vw,60px)">温湿度計キット</h1>
+<div class="sub">組み立て説明書</div>
+<img src="../hero.jpg" alt="完成した温湿度計キット。左に画面、中央にボタンとセンサー、右にRP2040-Zero" width="1000" height="1000">
+<p class="lead">お買い上げありがとうございます。<b>線を5本つなぐだけ</b>で完成します。</p>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:4px;overflow-x:auto;max-width:760px;margin:0 auto;padding:6px max(5vw,16px);scrollbar-width:none}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:var(--panel);outline:2px solid var(--blue)}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<nav class="nav" aria-label="目次"><div class="scroll">
+<a href="#build">組み立て</a><a href="#use">使い方</a><a href="#read">画面の見かた</a><a href="#help">困ったとき</a><a href="#mod">改造</a><a href="#info">注意・連絡</a>
+</div></nav>
+
+<main class="wrap">
+
+<style>
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{background:var(--panel);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center}
+.num{font-family:'DotGothic16',monospace;font-size:26px;color:#fff;background:var(--blue);width:44px;height:44px;border-radius:8px;display:grid;place-items:center}
+.need{border:2px solid var(--ink);border-radius:10px;padding:12px 16px;margin-top:14px}
+</style>
+<style>
+.pads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.pad{border:2px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.btn{width:64px;height:64px;border-radius:50%;margin:0 auto 8px;background:#2a2d33;box-shadow:inset 0 -5px 0 #111,0 3px 0 var(--line);display:grid;place-items:center;font-family:'DotGothic16',monospace;font-size:28px;color:#fff}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--ink);color:var(--bg);font-weight:700}
+</style>
+<style>
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.game{border:2px solid var(--ink);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.game img{width:100%;height:auto;aspect-ratio:1;display:block;background:var(--panel)}
+.game div{padding:12px 14px}
+.gname{font-family:'DotGothic16',monospace;font-size:24px;line-height:1.1;margin:0 0 4px}
+.gkey{font-weight:700;color:var(--blue)}
+.note{background:var(--panel);border-radius:10px;padding:14px 16px;margin-top:16px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin:0 4px 0 10px;border:1px solid var(--line)}
+@media(max-width:600px){.games{grid-template-columns:minmax(0,1fr)}.game{flex-direction:row}.game img{width:40%;flex:none}}
+</style>
+<style>
+.pins{border:2px solid var(--ink);border-radius:12px;padding:10px 0;margin-bottom:14px}
+.pins h3{text-align:center;font-size:15px;margin:0 0 6px}
+.pin{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;padding:5px 16px}
+.pin.on{background:color-mix(in srgb,var(--blue) 14%,transparent)}
+.pin code{font-family:'DotGothic16',monospace;text-align:center;border:1px solid var(--ink);border-radius:4px;background:var(--bg)}
+.pin.on span{font-weight:700}
+.pin.off span{color:var(--sub)}
+ul.plain{margin:0;padding-left:1.2em}
+</style>
+<style>
+.fig{overflow-x:auto;margin:0 0 14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+.wire{display:block;width:100%;min-width:620px;height:auto}
+.no{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid #1a1a1a;font-weight:700;font-size:14px;margin-right:4px}
+small{color:var(--sub);font-size:14px}
+.scr{font-family:'DotGothic16',monospace;color:var(--blue)}
+@media(max-width:600px){.hint{display:block}}@media(min-width:601px){.hint{display:none}}
+</style>
+<section id="build">
+<h2>組み立て</h2>
+<figure style="margin:0 0 16px"><img src="../parts.jpg" alt="届いたときの状態。部品と短い線7本が付いたブレッドボード" width="1000" height="1000" loading="lazy" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto;border-radius:12px"><figcaption style="text-align:center;margin-top:8px;color:var(--sub);font-size:14px">届いたときの状態。ここに5本の線をつなぎます。</figcaption></figure>
+<ol class="steps">
+<li><span class="num">1</span><span>USBは挿さずに始めます。最初から付いている短い線7本(配線図では灰色)は電源用なので、抜かないでください。</span></li>
+<li><span class="num">2</span><span>下の図と表のとおり、同じ番号どうしを5本の線でつなぎます。</span></li>
+<li><span class="num">3</span><span>番号と穴をもう一度確かめて、USBを挿します。温度と湿度が出たら完成です。</span></li>
+</ol>
+<div class="need" style="margin-bottom:18px"><b>別途ご用意ください:</b>USB Type-Cケーブルと、USB電源(パソコン・スマホの充電器など)</div>
+<p class="hint" style="color:var(--sub);font-size:14px;margin-bottom:6px">図は横にスクロールできます。</p>
+<div class="fig" tabindex="0" role="group" aria-label="配線図"><svg role="img" aria-label="ブレッドボードの配線図。1から5の線のつなぎ先は下の表のとおり" viewBox="-12 -12 724 418" class="wire">
+<defs>
+<pattern id="hole" x="40.5" y="74.5" width="21" height="21" patternUnits="userSpaceOnUse"><rect x="7.5" y="7.5" width="6" height="6" rx="1" fill="#8a8f98"></rect></pattern>
+</defs>
+<rect x="24" y="4" width="664" height="394" rx="6" fill="#f3f4f6" stroke="#9aa0aa" stroke-width="1.5"></rect>
+<rect x="24" y="194" width="664" height="14" fill="#dfe2e7"></rect>
+<line x1="44" y1="11" x2="668" y2="11" stroke="#d6304a" stroke-width="2"></line>
+<line x1="44" y1="54" x2="668" y2="54" stroke="#2a7fc4" stroke-width="2"></line>
+<rect x="40.5" y="11.5" width="630" height="42" fill="url(#hole)"></rect>
+<rect x="40.5" y="74.5" width="630" height="105" fill="url(#hole)"></rect>
+<rect x="40.5" y="221.5" width="630" height="105" fill="url(#hole)"></rect>
+<rect x="40.5" y="347.5" width="630" height="42" fill="url(#hole)"></rect>
+<g font-size="16" font-weight="700" text-anchor="middle"><text x="679" y="27" fill="#d6304a">+</text><text x="679" y="48" fill="#2a7fc4">−</text><text x="33" y="27" fill="#d6304a">+</text><text x="33" y="48" fill="#2a7fc4">−</text></g>
+<g font-size="12" text-anchor="middle" fill="#444444"><text x="679" y="89">a</text><text x="679" y="110">b</text><text x="679" y="131">c</text><text x="679" y="152">d</text><text x="33" y="89">a</text><text x="33" y="110">b</text><text x="33" y="131">c</text><text x="33" y="152">d</text></g>
+<g font-size="11" text-anchor="middle" fill="#5c626c"><text x="51" y="70">30</text><text x="72" y="70">29</text><text x="93" y="70">28</text><text x="156" y="70">25</text><text x="177" y="70">24</text><text x="198" y="70">23</text><text x="219" y="70">22</text><text x="240" y="70">21</text><text x="261" y="70">20</text><text x="303" y="70">18</text><text x="345" y="70">16</text><text x="387" y="70">14</text><text x="408" y="70">13</text><text x="429" y="70">12</text><text x="450" y="70">11</text><text x="471" y="70">10</text><text x="513" y="70">8</text><text x="618" y="70">3</text><text x="639" y="70">2</text><text x="660" y="70">1</text></g>
+<g stroke="#a3a9b3" stroke-width="7" stroke-linecap="round"><line x1="72" y1="43" x2="72" y2="85"></line><line x1="93" y1="22" x2="93" y2="85"></line><line x1="240" y1="43" x2="240" y2="85"></line><line x1="345" y1="43" x2="345" y2="85"></line><line x1="387" y1="22" x2="387" y2="85"></line><line x1="618" y1="22" x2="618" y2="85"></line><line x1="639" y1="43" x2="639" y2="85"></line></g>
+<rect x="-5" y="159" width="217" height="230" rx="5" fill="#1d5f8f"></rect>
+<rect x="2" y="200" width="203" height="132" rx="2" fill="#0d1016"></rect>
+<g fill="#e8f1ff" font-family="'DotGothic16', monospace"><text x="14" y="222" font-size="16">TEMP</text><text x="126" y="222" font-size="16">HUMID</text><text x="14" y="272" font-size="42">23.4</text><text x="126" y="272" font-size="42">45</text><text x="100" y="252" font-size="14">℃</text><text x="172" y="252" font-size="14">%</text><text x="103" y="318" font-size="16" text-anchor="middle">GOOD</text></g>
+<line x1="12" y1="292" x2="195" y2="292" stroke="#e8f1ff" stroke-width="2"></line>
+<text x="103" y="362" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">画面(OLED)</text>
+<g fill="#ffffff" font-size="9" text-anchor="middle"><text x="70" y="189">GND</text><text x="92" y="189">VDD</text><text x="114" y="189">SCK</text><text x="136" y="189">SDA</text></g>
+<rect x="236" y="111" width="50" height="52" rx="3" fill="#c9cdd4" stroke="#1a1a1a" stroke-width="2"></rect><circle cx="261" cy="137" r="14" fill="#1a1a1a"></circle>
+<text x="261" y="186" font-size="13" font-weight="700" text-anchor="middle" fill="#1a1a1a">ボタン</text>
+<rect x="292" y="159" width="128" height="124" rx="3" fill="#8a2a86"></rect>
+<g fill="#ffffff" font-size="9" text-anchor="middle"><text x="323" y="189">SCL</text><text x="345" y="189">GND</text><text x="367" y="189">SDA</text><text x="389" y="189">VDD</text></g>
+<text x="356" y="236" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">センサー</text>
+<rect x="476" y="159" width="203" height="148" rx="4" fill="#17457a"></rect>
+<rect x="622" y="207" width="76" height="52" rx="7" fill="#d5d8dd" stroke="#1a1a1a" stroke-width="1.5"></rect><text x="660" y="238" font-size="13" font-weight="700" text-anchor="middle" fill="#1a1a1a">USB</text>
+<g fill="#ffffff" font-size="11" text-anchor="middle"><text x="492" y="189">14</text><text x="513" y="189">15</text><text x="534" y="189">26</text><text x="555" y="189">27</text><text x="576" y="189">28</text><text x="597" y="189">29</text><text x="618" y="189" font-size="9">3V3</text><text x="639" y="189" font-size="9">GND</text><text x="660" y="189">5V</text></g>
+<text x="548" y="238" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">RP2040-Zero</text>
+<g fill="#ffffff"><circle cx="72" cy="169" r="4"></circle><circle cx="93" cy="169" r="4"></circle><circle cx="114" cy="169" r="4"></circle><circle cx="135" cy="169" r="4"></circle><circle cx="324" cy="169" r="4"></circle><circle cx="345" cy="169" r="4"></circle><circle cx="366" cy="169" r="4"></circle><circle cx="387" cy="169" r="4"></circle><circle cx="492" cy="169" r="4"></circle><circle cx="513" cy="169" r="4"></circle><circle cx="534" cy="169" r="4"></circle><circle cx="555" cy="169" r="4"></circle><circle cx="576" cy="169" r="4"></circle><circle cx="597" cy="169" r="4"></circle><circle cx="618" cy="169" r="4"></circle><circle cx="639" cy="169" r="4"></circle><circle cx="660" cy="169" r="4"></circle></g>
+<g fill="none" stroke-linecap="round">
+<g stroke="#1a1a1a" stroke-width="7"><path d="M366 127C380 95 562 95 576 127"></path><path d="M324 127C342 64 579 64 597 127"></path><path d="M282 85C300 46 474 46 492 85"></path><path d="M135 148C165 -20 504 -20 534 148"></path><path d="M114 148C144 -43 525 -43 555 148"></path></g>
+<path d="M366 127C380 95 562 95 576 127" stroke="#2f6fdb" stroke-width="4.5"></path><path d="M324 127C342 64 579 64 597 127" stroke="#ffffff" stroke-width="4.5"></path><path d="M282 85C300 46 474 46 492 85" stroke="#f26a1b" stroke-width="4.5"></path><path d="M135 148C165 -20 504 -20 534 148" stroke="#17996b" stroke-width="4.5"></path><path d="M114 148C144 -43 525 -43 555 148" stroke="#f7c600" stroke-width="4.5"></path>
+</g>
+<g font-size="12" font-weight="700" text-anchor="middle" fill="#1a1a1a"><rect x="104" y="59" width="20" height="14" rx="2" fill="#ffffff"></rect><rect x="125" y="59" width="20" height="14" rx="2" fill="#ffffff"></rect><rect x="272" y="59" width="20" height="14" rx="2" fill="#ffffff"></rect><rect x="314" y="59" width="20" height="14" rx="2" fill="#ffffff"></rect><rect x="356" y="59" width="20" height="14" rx="2" fill="#ffffff"></rect><rect x="482" y="59" width="20" height="14" rx="2" fill="#ffffff"></rect><rect x="524" y="59" width="20" height="14" rx="2" fill="#ffffff"></rect><rect x="545" y="59" width="20" height="14" rx="2" fill="#ffffff"></rect><rect x="566" y="59" width="20" height="14" rx="2" fill="#ffffff"></rect><rect x="587" y="59" width="20" height="14" rx="2" fill="#ffffff"></rect><text x="114" y="70">27</text><text x="135" y="70">26</text><text x="282" y="70">19</text><text x="324" y="70">17</text><text x="366" y="70">15</text><text x="492" y="70">9</text><text x="534" y="70">7</text><text x="555" y="70">6</text><text x="576" y="70">5</text><text x="597" y="70">4</text></g>
+<g stroke="#1a1a1a" stroke-width="1.5"><g fill="#f7c600"><circle cx="114" cy="148" r="9.5"></circle><circle cx="555" cy="148" r="9.5"></circle></g><g fill="#17996b"><circle cx="135" cy="148" r="9.5"></circle><circle cx="534" cy="148" r="9.5"></circle></g><g fill="#2f6fdb"><circle cx="366" cy="127" r="9.5"></circle><circle cx="576" cy="127" r="9.5"></circle></g><g fill="#ffffff"><circle cx="324" cy="127" r="9.5"></circle><circle cx="597" cy="127" r="9.5"></circle></g><g fill="#f26a1b"><circle cx="282" cy="85" r="9.5"></circle><circle cx="492" cy="85" r="9.5"></circle></g></g>
+<g font-size="13" font-weight="700" text-anchor="middle"><g fill="#1a1a1a"><text x="114" y="152.500">1</text><text x="555" y="152.500">1</text><text x="324" y="131.500">4</text><text x="597" y="131.500">4</text><text x="282" y="89.500">5</text><text x="492" y="89.500">5</text></g><g fill="#ffffff"><text x="135" y="152.500">2</text><text x="534" y="152.500">2</text><text x="366" y="131.500">3</text><text x="576" y="131.500">3</text></g></g>
+</svg></div>
+<table class="stack">
+<thead><tr><th>線</th><th>ここから</th><th>ここへ</th></tr></thead>
+<tbody>
+<tr><td><span class="no" style="background:#f7c600;color:#1a1a1a">1</span> 黄</td><td><b>27のd</b> <small>画面 SCK</small></td><td><b>6のd</b> <small>RP2040 27番ピン</small></td></tr>
+<tr><td><span class="no" style="background:#17996b;color:#fff">2</span> 緑</td><td><b>26のd</b> <small>画面 SDA</small></td><td><b>7のd</b> <small>RP2040 26番ピン</small></td></tr>
+<tr><td><span class="no" style="background:#2f6fdb;color:#fff">3</span> 青</td><td><b>15のc</b> <small>センサー SDA</small></td><td><b>5のc</b> <small>RP2040 28番ピン</small></td></tr>
+<tr><td><span class="no" style="background:#fff;color:#1a1a1a">4</span> 白</td><td><b>17のc</b> <small>センサー SCL</small></td><td><b>4のc</b> <small>RP2040 29番ピン</small></td></tr>
+<tr><td><span class="no" style="background:#f26a1b;color:#1a1a1a">5</span> 橙</td><td><b>19のa</b> <small>ボタン</small></td><td><b>9のa</b> <small>RP2040 14番ピン</small></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="use">
+<h2>使い方</h2>
+<p>USBを挿すと、4つの画面が自動で切り替わります。</p>
+<style>
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.shots figure{margin:0;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.shots img{display:block;width:100%;height:auto}
+.shots figcaption{padding:8px 12px;font-weight:700}
+.shots .scr{display:block;font-weight:400;font-size:18px;line-height:1.3}
+</style>
+<div class="shots">
+<figure><img src="../screen_main.jpg" alt="温度と湿度の画面" width="600" height="420" loading="lazy"><figcaption><span class="scr">TEMP HUMID</span> 温度と湿度</figcaption></figure>
+<figure><img src="../screen_temp.jpg" alt="温度のグラフの画面" width="600" height="420" loading="lazy"><figcaption><span class="scr">TEMP</span> 温度のグラフ</figcaption></figure>
+<figure><img src="../screen_humid.jpg" alt="湿度のグラフの画面" width="600" height="420" loading="lazy"><figcaption><span class="scr">HUMID</span> 湿度のグラフ</figcaption></figure>
+<figure><img src="../screen_pres.jpg" alt="気圧のグラフの画面" width="600" height="420" loading="lazy"><figcaption><span class="scr">PRES</span> 気圧のグラフ</figcaption></figure>
+</div>
+<div class="note">
+<p><b>ボタンを押す:</b>次の画面に進み、その画面のまま止まります。</p>
+<p style="margin:0"><b>長押し(約1秒):</b>「AUTO」と出て、自動の切り替えに戻ります。</p>
+</div>
+</section>
+
+<section id="read">
+<h2>画面の見かた</h2>
+<ul class="plain">
+<li><b>DRY / GOOD / HUMID</b>:湿度のめやすです。40%未満でDRY(乾燥)、60%を超えるとHUMID(多湿)、その間がGOODです。</li>
+<li><b>グラフ</b>:右端が今です。左上の「3h」などは記録した長さで、最大24時間分です。電源を切ると記録は消えます。</li>
+<li><b>気圧</b>:その場所で測った値です。標高が高い場所ほど、天気予報の値より低く出ます。</li>
+<li><b>置き場所</b>:直射日光や暖房の風、体温が当たらない所に置くと、正しく測れます。</li>
+</ul>
+</section>
+
+<style>
+.qa{display:grid;gap:10px}
+.qa details{background:var(--panel);border-radius:10px;padding:0 16px}
+.qa summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px;list-style-position:outside}
+.qa summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.qa p{padding-bottom:6px}
+</style>
+<section id="help">
+<h2>困ったとき</h2>
+<p>線を直すときは、<b>必ずUSBを抜いてから</b>作業してください。</p>
+<div class="qa">
+<details><summary>画面が真っ暗</summary><p>1(黄)と2(緑)の線の穴を確かめてください。</p></details>
+<details><summary>「SENSOR ERROR」と出る</summary><p>3(青)と4(白)の線の穴を確かめてください。</p></details>
+<details><summary>ボタンが反応しない</summary><p>5(橙)の線の穴を確かめて、ボタンを奥まで押し込んでください。</p></details>
+<details><summary>パソコンに「RPI-RP2」というドライブが出た</summary><p>基板のBOOTボタンを押しながら挿すと出ます。USBを挿し直せば元に戻ります。</p></details>
+</div>
+</section>
+
+<style>
+.mods{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.mods li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.mods .num{font-size:22px}
+code.f{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--panel);padding:1px 6px;border-radius:4px}
+</style>
+<section id="mod">
+<h2>改造してみよう</h2>
+<p>プログラムは<b>MicroPython</b>で書かれていて、すべて本体の中に入っています。無料アプリ「Thonny」で中身を見たり書き換えたりできます。</p>
+<ol class="mods">
+<li><span class="num">1</span><span><a href="https://thonny.org/">thonny.org</a> からThonnyをインストールして、本体をパソコンにつなぎます。</span></li>
+<li><span class="num">2</span><span>Thonnyの右下で「MicroPython (Raspberry Pi Pico)」を選びます。</span></li>
+<li><span class="num">3</span><span>本体の <code class="f">main.py</code> を開いて編集・保存し、USBを挿し直すと反映されます。</span></li>
+</ol>
+<table class="stack">
+<thead><tr><th>設定</th><th>変わること</th></tr></thead>
+<tbody>
+<tr><td><code class="f">TEMP_OFFSET</code></td><td>温度の補正。1℃高く出るなら -1.0</td></tr>
+<tr><td><code class="f">ALTITUDE_M</code></td><td>標高(m)。入れると、天気予報と同じ基準の気圧になる</td></tr>
+<tr><td><code class="f">BRIGHTNESS</code></td><td>画面の明るさ。0x00〜0xFF</td></tr>
+<tr><td><code class="f">MAIN_SEC</code></td><td>温度と湿度の画面を出す秒数</td></tr>
+<tr><td><code class="f">GRAPH_SEC</code></td><td>グラフの画面を出す秒数</td></tr>
+</tbody>
+</table>
+<p style="margin-top:12px;color:var(--sub)">動かなくなったら出品者にご連絡ください。元のプログラムをお送りします。</p>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.box{border:2px solid var(--ink);border-radius:12px;padding:14px 16px}
+.box h3{margin:0 0 6px;font-size:16px}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+footer{padding:24px 0 40px;text-align:center;font-family:'DotGothic16',monospace;color:var(--sub)}
+</style>
+<section id="info">
+<h2>注意・お問い合わせ</h2>
+<div class="two">
+<div class="box"><h3>安全のために</h3><ul class="plain"><li>小さな部品があります。小さなお子さまの手の届かない所で保管してください。</li><li>金属の上や濡れた場所に置かないでください(ショートの原因になります)。</li><li>表示は目安です。医療や業務の管理には使わないでください。</li></ul></div>
+<div class="box"><h3>お問い合わせ</h3><p style="margin:0">不具合やご質問は、お買い上げいただいたフリマアプリの取引メッセージからお気軽にどうぞ。</p></div>
+</div>
+</section>
+
+</main>
+<footer>温湿度計キット</footer>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--sub);font-size:13px}.stack td:empty{display:none}}
+</style>
+</body>
+</html>
